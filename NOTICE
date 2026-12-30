@@ -1,0 +1,4 @@
+Haolei Android source edition
+Maintainer: Laitei
+Community attribution: the entire Mara language community.
+Apache-2.0 covers original application source code only. Dictionary data, separately licensed fonts, brand marks and third-party dependencies are excluded from this grant. Inter and Newsreader fonts retain their SIL OFL 1.1 terms in docs/licenses. Gradle wrapper and other dependencies retain their upstream terms. No production keys or real dictionary snapshot is included.

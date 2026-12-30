@@ -1,0 +1,11 @@
+<resources>
+    <!-- The app's name as Android shows it (Settings > Apps, recents, search). "<" and ">" must be escaped in XML. -->
+    <string name="app_name">Haolei OSS Developer Build</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_search_long">Search English–Mara dictionary</string>
+    <string name="shortcut_favorites">Favorites</string>
+    <string name="shortcut_favorites_long">View Favorites</string>
+    <string name="ql_menu_label">Look up in Haolei</string>
+    <string name="ql_share_label">Haolei: look up</string>
+    <string name="ql_tile_label">Look up</string>
+</resources>

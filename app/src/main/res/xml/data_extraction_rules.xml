@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What Android may copy off the device (Android 12+).
+
+  Cloud backup: only the small settings file. The dictionary database is large (it can exceed the 25 MB cloud-backup
+  quota, which would make Android skip the whole backup) and can always be rebuilt from the app and the dictionary
+  server, so it is excluded. Favorites, lists and progress live in that same database; they are protected by the
+  in-app "Back up my data" file instead, which the user keeps wherever they like.
+
+  Device-to-device transfer (setting up a new phone from an old one) has no size limit, so there the database is
+  included and the new phone starts with the same favorites, lists and progress.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="datastore/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="datastore/" />
+        <include domain="database" path="." />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Haolei" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#3F46C6</item>
+        <item name="android:windowBackground">@drawable/window_background</item>
+        <item name="android:statusBarColor">@color/window_transparent</item>
+        <item name="android:navigationBarColor">@color/window_transparent</item>
+        <!-- Android 12+ splash: the brand backdrop colour behind the launcher icon. -->
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+    </style>
+</resources>

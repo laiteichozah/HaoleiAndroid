@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App colours live in the Compose theme (ui/theme). These two only paint the window before the first frame. -->
+    <color name="splash_background">#FFE4E7FB</color>
+    <color name="window_transparent">#00000000</color>
+</resources>

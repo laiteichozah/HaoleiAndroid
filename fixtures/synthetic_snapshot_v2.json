@@ -1,0 +1,206 @@
+{
+  "version": 2,
+  "data_updated_at": "2020-01-01T00:00:00.000Z",
+  "entries": [
+    {
+      "id": 1,
+      "english_word": "fixtureword1",
+      "mara_word": "demoâ1",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1010,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 1 0.",
+          "examples": [
+            "Synthetic example sentence 1."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 2,
+      "english_word": "fixtureword2",
+      "mara_word": "demoâ2",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1020,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 2 0.",
+          "examples": [
+            "Synthetic example sentence 2."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 3,
+      "english_word": "fixtureword3",
+      "mara_word": "demoâ3",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1030,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 3 0.",
+          "examples": [
+            "Synthetic example sentence 3."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 4,
+      "english_word": "fixtureword4",
+      "mara_word": "demoâ4",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1040,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 4 0.",
+          "examples": [
+            "Synthetic example sentence 4."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 5,
+      "english_word": "fixtureword5",
+      "mara_word": "demoâ5",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1050,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 5 0.",
+          "examples": [
+            "Synthetic example sentence 5."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 6,
+      "english_word": "fixtureword6",
+      "mara_word": "demoâ6",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1060,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 6 0.",
+          "examples": [
+            "Synthetic example sentence 6."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 7,
+      "english_word": "fixtureword7",
+      "mara_word": "demoâ7",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1070,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 7 0.",
+          "examples": [
+            "Synthetic example sentence 7."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 8,
+      "english_word": "fixtureword8",
+      "mara_word": "demoâ8",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1080,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 8 0.",
+          "examples": [
+            "Synthetic example sentence 8."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 9,
+      "english_word": "fixtureword9",
+      "mara_word": "demoâ9",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1090,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 9 0.",
+          "examples": [
+            "Synthetic example sentence 9."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    },
+    {
+      "id": 10,
+      "english_word": "fixtureword10",
+      "mara_word": "demoâ10",
+      "part_of_speech": "noun",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "meanings": [
+        {
+          "id": 1100,
+          "part_of_speech": "noun",
+          "definition": "Synthetic example definition 10 0.",
+          "examples": [
+            "Synthetic example sentence 10."
+          ],
+          "synonyms": [],
+          "antonyms": []
+        }
+      ],
+      "categories": []
+    }
+  ]
+}

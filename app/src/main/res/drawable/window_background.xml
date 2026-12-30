@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown for the instant before the first frame: the app's own backdrop colours, so launch does not flash a flat fill. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#FFEFF1FA" android:centerColor="#FFEFF1FA" android:endColor="#FFE4E7FB" />
+</shape>

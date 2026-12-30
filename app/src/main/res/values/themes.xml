@@ -1,0 +1,20 @@
+<resources>
+    <style name="Theme.Haolei" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#3F46C6</item>
+        <item name="android:windowBackground">@drawable/window_background</item>
+        <item name="android:statusBarColor">@color/window_transparent</item>
+        <item name="android:navigationBarColor">@color/window_transparent</item>
+    </style>
+
+    <!-- Quick Lookup: a see-through window, so the app that was in front stays visible behind the popup card. -->
+    <style name="Theme.Haolei.QuickLookup" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Translucent</item>
+        <item name="android:statusBarColor">@color/window_transparent</item>
+        <item name="android:navigationBarColor">@color/window_transparent</item>
+    </style>
+</resources>
