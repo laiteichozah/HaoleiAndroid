@@ -8,11 +8,7 @@ import org.w3c.dom.NodeList
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-/**
- * The Android App Links claim, read straight from `AndroidManifest.xml`. It must claim the two word-page prefixes of the dictionary
- * website and nothing more: the rest of the website keeps opening in the browser. (This is the check the brief asks for in place of
- * a lint rule.)
- */
+/** Regression checks for the independent open-source build's deliberately isolated link registration. */
 class ManifestAppLinksTest {
     private val android = "http://schemas.android.com/apk/res/android"
 
@@ -34,39 +30,43 @@ class ManifestAppLinksTest {
 
     private val verified get() = allFilters.filter { it.attr("autoVerify") == "true" }
 
-    @Test fun `exactly one filter asks for verification, and it is on the activity that shows words`() {
-        assertEquals(1, verified.size)
-        assertTrue("the verified filter is not on MainActivity", mainActivity.children("intent-filter").contains(verified.single()))
+    private val customFilters get() = allFilters.filter { f ->
+        f.children("data").any { it.attr("scheme") == "haolei-oss" }
     }
 
-    @Test fun `it is a view link for browsers - VIEW, DEFAULT and BROWSABLE`() {
-        val filter = verified.single()
+    @Test fun `the OSS build never claims a verified website link`() {
+        assertTrue("no App Links filter may request verification", verified.isEmpty())
+    }
+
+    @Test fun `only MainActivity receives the independent link scheme`() {
+        assertEquals(1, customFilters.size)
+        assertTrue("custom links belong on MainActivity", mainActivity.children("intent-filter").contains(customFilters.single()))
+    }
+
+    @Test fun `the custom filter is a view link with DEFAULT and BROWSABLE`() {
+        val filter = customFilters.single()
         assertEquals(setOf("android.intent.action.VIEW"), filter.children("action").map { it.attr("name") }.toSet())
-        assertEquals(
-            setOf("android.intent.category.DEFAULT", "android.intent.category.BROWSABLE"),
-            filter.children("category").map { it.attr("name") }.toSet(),
-        )
+        assertEquals(setOf("android.intent.category.DEFAULT", "android.intent.category.BROWSABLE"),
+            filter.children("category").map { it.attr("name") }.toSet())
     }
 
-    @Test fun `it claims https and the dictionary host, and nothing else`() {
-        val data = verified.single().children("data")
-        assertEquals(setOf("https"), data.mapNotNull { it.attr("scheme") }.toSet())
-        assertEquals(setOf("dic.marareih.org"), data.mapNotNull { it.attr("host") }.toSet())
-        assertTrue("a port or a mime type narrows or widens the claim", data.none { it.attr("port") != null || it.attr("mimeType") != null })
-    }
-
-    @Test fun `exactly the two word prefixes are claimed - not the home page, not any other path`() {
-        val data = verified.single().children("data")
-        assertEquals(setOf("/word/en/", "/word/mrh/"), data.mapNotNull { it.attr("pathPrefix") }.toSet())
-        assertEquals(2, data.count { it.attr("pathPrefix") != null })
-        for (other in listOf("path", "pathPattern", "pathAdvancedPattern", "pathSuffix")) {
-            assertTrue("the filter must not use $other", data.none { it.attr(other) != null })
+    @Test fun `the filter uses only haolei-oss and has no production host or path claim`() {
+        val data = customFilters.single().children("data")
+        assertEquals(1, data.size)
+        assertEquals("haolei-oss", data.single().attr("scheme"))
+        for (attribute in listOf("host", "port", "path", "pathPrefix", "pathPattern", "pathAdvancedPattern", "pathSuffix", "mimeType")) {
+            assertTrue("unexpected link data constraint: $attribute", data.none { it.attr(attribute) != null })
         }
     }
 
-    @Test fun `no http claim anywhere, and no other filter claims any web address`() {
-        assertTrue("http must not be claimed", allFilters.none { f -> f.children("data").any { it.attr("scheme") == "http" } })
-        assertEquals("only the verified filter handles web addresses", listOf(verified.single()), webFilters)
+    @Test fun `no filter anywhere claims http https or the official app scheme`() {
+        assertTrue("no filter may claim web addresses", webFilters.isEmpty())
+        assertTrue("the official app scheme must be unclaimed", allFilters.none { f ->
+            f.children("data").any { it.attr("scheme") == "haolei" }
+        })
+        assertEquals(customFilters, allFilters.filter { f ->
+            f.children("action").any { it.attr("name") == "android.intent.action.VIEW" }
+        })
     }
 
     @Test fun `the activity that receives links is the one that existed, and a link starts it on top, not in a second copy`() {
